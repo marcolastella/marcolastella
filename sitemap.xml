@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://marcolastella.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://marcolastella.com/og.jpg</image:loc></image:image>
@@ -53,9 +53,15 @@
     <image:image><image:loc>https://marcolastella.com/img/x70-desk-blue.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/x70-desk-stage.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/x70-desk-vertical.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/i-array-wall.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/i-array.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/i-control.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/i-hall.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/i-panel.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/i-rack.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://marcolastella.com/llms.txt</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
