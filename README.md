@@ -1,16 +1,13 @@
-### Hi there 👋
+# Marco Lastella
 
-<!--
-**marcolastella/marcolastella** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Sound engineer, sound system designer, bassist and DJ based in **Lugano, Switzerland**, also working in Milan.
 
-Here are some ideas to get you started:
+🌐 **[marcolastella.com](https://marcolastella.com)**
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- Sound engineer and AV & Event Technology Specialist at TASIS The American School in Switzerland
+- Co-founder of [ML Production](https://mlproduction.it/)
+- Bassist of [Lampa Sexta Feira](https://lampasextafeira.com)
+- Creator of [La Cue](https://lacue.app/), a free cue player for macOS
+- DJ sets on [YouTube](https://www.youtube.com/@MarcoLastella)
+
+This repository hosts the source of my personal website, served with GitHub Pages.
