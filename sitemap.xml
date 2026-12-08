@@ -20,14 +20,8 @@
     <image:image><image:loc>https://marcolastella.com/img/dj-q7qYoXJiK7c.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/dj-rO0zVdAUHOk.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/h-aerial.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/h-mcf.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/h-ttt.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/l-live-rotonda-backstage.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/l-live-rotonda-folla.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/l-live-rotonda-palco.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/l-trio-marco-lastella.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/l-zuei-domingo-cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/lacue-shot.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/lacue-cuelist.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/m-camera-monitor.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/m-console-crew.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/m-jam-guitar.webp</image:loc></image:image>
@@ -50,11 +44,15 @@
     <image:image><image:loc>https://marcolastella.com/img/s-sweet26.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/s-talent.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/s-twelfth.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/s-xmas.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/s-yctiwy.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/t-build1.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/t-mdhall.webp</image:loc></image:image>
     <image:image><image:loc>https://marcolastella.com/img/t-open.webp</image:loc></image:image>
-    <image:image><image:loc>https://marcolastella.com/img/t-site1.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/x70-banquet.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/x70-crew.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/x70-desk-blue.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/x70-desk-stage.webp</image:loc></image:image>
+    <image:image><image:loc>https://marcolastella.com/img/x70-desk-vertical.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://marcolastella.com/llms.txt</loc>
