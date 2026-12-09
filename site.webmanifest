@@ -1,16 +1,39 @@
 {
-  "name": "Marco Lastella · Sound Engineer",
+  "name": "Marco Lastella · Sound Engineer & System Designer",
   "short_name": "Lastella",
-  "description": "Sound engineer and system designer based in Lugano, Switzerland.",
+  "description": "Sound engineer and system designer in Lugano, Switzerland.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0B0B0C",
   "theme_color": "#0B0B0C",
   "icons": [
-    {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
-    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }
