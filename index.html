@@ -360,13 +360,70 @@ p{margin:0 0 16px;color:var(--mid)}
 .ml .bg{position:absolute;inset:-15% 0;background:url(img/m-console-crew.webp) center/cover;filter:brightness(.22) saturate(.5);will-change:transform}
 .ml .w{position:relative}
 .mlcard{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);padding:clamp(26px,4vw,56px);background:#141416d9;border:1px solid #ffffff1a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.mlcard h2{font:900 clamp(40px,5.4vw,80px)/.92 var(--t);letter-spacing:-.04em;margin-top:18px}
+.mlcard h2{font:900 clamp(34px,4.2vw,62px)/.95 var(--t);margin-top:18px;overflow-wrap:break-word}
 .mlcard ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .mlcard li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mid)}
-.mlcard li span:first-child{font:700 12px var(--t);letter-spacing:.08em;color:var(--dim);padding-top:2px}
+.mlcard li span:first-child{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:3px}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .strip .ph{aspect-ratio:4/5}
 @media(max-width:820px){.mlcard{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="apps" id="apps" aria-label="Apps I build">
+  <div class="w">
+    <div class="hd center"><div class="k a rv">Software · Built at the desk</div><h2 class="big rv">I also build <span class="y">the tools.</span></h2></div>
+    <p class="apps-lead rv">Years behind the desk taught me what a show needs. Now I design and build apps for engineers and for everyone who loves sound.</p>
+    <div class="appgrid rv">
+      <a class="app app-cue" href="#lacue">
+        <span class="app-ic"><img src="img/app-lacue.png" alt="" width="128" height="128" loading="lazy"></span>
+        <span class="app-tx"><b>La Cue</b><small>Cue player for macOS · Free</small></span>
+        <span class="app-st live"><i></i>Available</span>
+      </a>
+      <div class="app app-cam" aria-label="La Cam, coming soon">
+        <span class="app-ic"><span class="lacam" aria-hidden="true"><em>La</em><i></i><strong>cam</strong></span></span>
+        <span class="app-tx"><b>La Cam</b><small>The next app</small></span>
+        <span class="app-st"><i></i>Coming soon</span>
+      </div>
+      <div class="app app-more" aria-label="More apps to come">
+        <span class="app-ic"><span class="plus" aria-hidden="true"></span></span>
+        <span class="app-tx"><b>More to come</b><small>In the workshop</small></span>
+        <span class="app-st"><i></i>Building</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cue" id="lacue" aria-label="La Cue">
+  <div class="w">
+    <div class="cuecard rv">
+      <div class="mono"><i></i>Standby · next cue</div>
+      <div class="wm"><span class="la">La</span> <span class="c">Cue</span></div>
+      <div class="tag">Diamo il LA. · Ready to Cue.</div>
+      <div class="cuegrid">
+        <div>
+          <p>After all of this, I designed a tool that can help engineers like me, and everyone who loves sound. <b>Here it is. And it's free for everyone.</b></p>
+          <p style="font-size:16px;color:#A9ABB5">A cue player for Mac for whoever is on the button: theatre, events, schools. One GO, every sound in its place.</p>
+          <a class="free" href="https://lacue.app/" rel="noopener">Get La Cue <small>free · macOS</small></a>
+          <div class="cuefacts"><span>Free</span><span>macOS 13+</span><span>Apple Silicon</span><span>Theatre · Events · Schools</span></div>
+        </div>
+        <div style="position:relative"><div class="cueshot"><img src="img/lacue-cuelist.webp" alt="The La Cue cue list window" loading="lazy"></div><div class="go-btn" aria-hidden="true">GO</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:clamp(40px,5vw,64px)}
+.bcc{position:relative;overflow:hidden;min-height:clamp(380px,36vw,480px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,40px);border:1px solid var(--line)}
+.bcc .vb{position:absolute;inset:-14% 0;background:var(--img) center/cover;filter:brightness(.3) saturate(.55);will-change:transform}
+.bcc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b0c00 25%,#0b0b0ce6)}
+.bcc>*:not(.vb){position:relative;z-index:1}
+.bcc h3{font:900 clamp(30px,3.2vw,46px)/1 var(--t);letter-spacing:-.03em;margin:12px 0 12px}
+.bcc p{margin:0 0 10px;font-size:15.5px;max-width:34em}
+.onair{display:inline-flex;align-items:center;gap:10px;font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:#ff5a5a;align-self:flex-start;padding:8px 12px;border:1px solid #ff5a5a66;border-radius:999px;margin-bottom:auto}
+.onair i{width:8px;height:8px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 12px #ff5a5a;animation:blink 1.4s infinite}
+.wave{display:flex;flex-direction:column;gap:5px;width:min(230px,62%);margin:12px 0 18px}
+.wave i{display:block;height:6px;background:var(--signal);animation:wv 2.4s ease-in-out infinite}.wave i:nth-child(n+7){display:none}.wave i:nth-child(1){width:100%}.wave i:nth-child(2){width:97%;margin-left:1%}.wave i:nth-child(3){width:93%;margin-left:3%}.wave i:nth-child(4){width:88%;margin-left:6%}.wave i:nth-child(5){width:82%;margin-left:10%}.wave i:nth-child(6){width:75%;margin-left:15%}
+@keyframes wv{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:820px){.bc .grid{grid-template-columns:1fr}}
 </style>
 <section class="ml" id="ml" aria-label="ML Production">
   <div class="bg" data-bg=".16" aria-hidden="true"></div>
@@ -475,63 +532,6 @@ p{margin:0 0 16px;color:var(--mid)}
 .cuefacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .cuefacts span{font:500 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;border:1px solid rgba(95,231,255,.25);border-radius:999px;color:#A9ABB5}
 @media(max-width:820px){.cuegrid{grid-template-columns:1fr}.cueshot{transform:none}.go-btn{width:70px;height:70px;font-size:17px;bottom:-18px}}
-</style>
-<section class="apps" id="apps" aria-label="Apps I build">
-  <div class="w">
-    <div class="hd center"><div class="k a rv">Software · Built at the desk</div><h2 class="big rv">I also build <span class="y">the tools.</span></h2></div>
-    <p class="apps-lead rv">Years behind the desk taught me what a show needs. Now I design and build apps for engineers and for everyone who loves sound.</p>
-    <div class="appgrid rv">
-      <a class="app app-cue" href="#lacue">
-        <span class="app-ic"><img src="img/app-lacue.png" alt="" width="128" height="128" loading="lazy"></span>
-        <span class="app-tx"><b>La Cue</b><small>Cue player for macOS · Free</small></span>
-        <span class="app-st live"><i></i>Available</span>
-      </a>
-      <div class="app app-cam" aria-label="La Cam, coming soon">
-        <span class="app-ic"><span class="lacam" aria-hidden="true"><em>La</em><i></i><strong>cam</strong></span></span>
-        <span class="app-tx"><b>La Cam</b><small>The next app</small></span>
-        <span class="app-st"><i></i>Coming soon</span>
-      </div>
-      <div class="app app-more" aria-label="More apps to come">
-        <span class="app-ic"><span class="plus" aria-hidden="true"></span></span>
-        <span class="app-tx"><b>More to come</b><small>In the workshop</small></span>
-        <span class="app-st"><i></i>Building</span>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="cue" id="lacue" aria-label="La Cue">
-  <div class="w">
-    <div class="cuecard rv">
-      <div class="mono"><i></i>Standby · next cue</div>
-      <div class="wm"><span class="la">La</span> <span class="c">Cue</span></div>
-      <div class="tag">Diamo il LA. · Ready to Cue.</div>
-      <div class="cuegrid">
-        <div>
-          <p>After all of this, I designed a tool that can help engineers like me, and everyone who loves sound. <b>Here it is. And it's free for everyone.</b></p>
-          <p style="font-size:16px;color:#A9ABB5">A cue player for Mac for whoever is on the button: theatre, events, schools. One GO, every sound in its place.</p>
-          <a class="free" href="https://lacue.app/" rel="noopener">Get La Cue <small>free · macOS</small></a>
-          <div class="cuefacts"><span>Free</span><span>macOS 13+</span><span>Apple Silicon</span><span>Theatre · Events · Schools</span></div>
-        </div>
-        <div style="position:relative"><div class="cueshot"><img src="img/lacue-cuelist.webp" alt="The La Cue cue list window" loading="lazy"></div><div class="go-btn" aria-hidden="true">GO</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.bc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:clamp(40px,5vw,64px)}
-.bcc{position:relative;overflow:hidden;min-height:clamp(380px,36vw,480px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,40px);border:1px solid var(--line)}
-.bcc .vb{position:absolute;inset:-14% 0;background:var(--img) center/cover;filter:brightness(.3) saturate(.55);will-change:transform}
-.bcc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b0c00 25%,#0b0b0ce6)}
-.bcc>*:not(.vb){position:relative;z-index:1}
-.bcc h3{font:900 clamp(30px,3.2vw,46px)/1 var(--t);letter-spacing:-.03em;margin:12px 0 12px}
-.bcc p{margin:0 0 10px;font-size:15.5px;max-width:34em}
-.onair{display:inline-flex;align-items:center;gap:10px;font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:#ff5a5a;align-self:flex-start;padding:8px 12px;border:1px solid #ff5a5a66;border-radius:999px;margin-bottom:auto}
-.onair i{width:8px;height:8px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 12px #ff5a5a;animation:blink 1.4s infinite}
-.wave{display:flex;flex-direction:column;gap:5px;width:min(230px,62%);margin:12px 0 18px}
-.wave i{display:block;height:6px;background:var(--signal);animation:wv 2.4s ease-in-out infinite}.wave i:nth-child(n+7){display:none}.wave i:nth-child(1){width:100%}.wave i:nth-child(2){width:97%;margin-left:1%}.wave i:nth-child(3){width:93%;margin-left:3%}.wave i:nth-child(4){width:88%;margin-left:6%}.wave i:nth-child(5){width:82%;margin-left:10%}.wave i:nth-child(6){width:75%;margin-left:15%}
-@keyframes wv{0%,100%{opacity:1}50%{opacity:.35}}
-@media(max-width:820px){.bc .grid{grid-template-columns:1fr}}
 </style>
 <section class="sec bc" id="broadcast" aria-label="Broadcast and web radio">
   <div class="w">
