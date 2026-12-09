@@ -60,6 +60,8 @@ h1,h2,h3{margin:0;font-family:var(--t);letter-spacing:-.02em;line-height:1.02;te
 .k.a{color:var(--ink)}
 .cr{font:500 10px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#ffffff70}
 h1,h2,.big,.mid,.nums b,.ribbon,.display{font-stretch:125%!important;letter-spacing:-.01em!important}
+.y{color:var(--signal);text-shadow:0 0 34px rgba(232,255,26,.35)}
+.hd.center{display:block;text-align:center}.hd.center .k{display:inline-flex;align-items:center;justify-content:center}.hd.center h2{margin:22px auto 0;max-width:14em}
 .signline{font:500 14px var(--m);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin:22px 0 0}
 @media(max-width:600px){.signline{font-size:11.5px;letter-spacing:.2em}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -68,14 +70,15 @@ h1,h2,.big,.mid,.nums b,.ribbon,.display{font-stretch:125%!important;letter-spac
 ::selection{background:var(--signal);color:var(--ground)}
 :root{--mods:repeating-linear-gradient(90deg,var(--signal) 0 22px,transparent 22px 28px)}
 /* glow dividers: light, only on a few sections, slowly breathing and drifting */
-.s70::after,.ml::after,.dj::after,.outro::after{content:"";position:absolute;top:-1px;left:0;right:0;height:clamp(70px,9vw,120px);z-index:4;pointer-events:none;
- background:linear-gradient(90deg,transparent 0,rgba(232,255,26,.7) 50%,transparent 100%) 0 0/60% 1px no-repeat,
- radial-gradient(ellipse 32% 100% at 50% 0,rgba(232,255,26,.09),transparent 72%) 0 0/100% 100% no-repeat;
- animation:glowdrift 14s ease-in-out infinite,glowbreath 7s ease-in-out infinite}
-.ml::after{animation-delay:-4s,-2s}.dj::after{animation-delay:-8s,-5s}.outro::after{animation-delay:-11s,-3s}
-@keyframes glowdrift{0%,100%{background-position:5% 0,-25vw 0}50%{background-position:95% 0,25vw 0}}
-@keyframes glowbreath{0%,100%{opacity:.35}50%{opacity:1}}
-.s70,.ml,.dj,.outro{border-top-color:transparent!important}
+.sec::after,.s70::after,.ml::after,.dj::after,.credits::after,.outro::after,footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:clamp(110px,14vw,200px);z-index:4;pointer-events:none;
+ background:linear-gradient(90deg,transparent 0,rgba(232,255,26,.95) 50%,transparent 100%) 0 0/70% 1px no-repeat,
+ radial-gradient(ellipse 40% 100% at 50% 0,rgba(232,255,26,.17),rgba(232,255,26,.05) 50%,transparent 78%) 0 0/100% 100% no-repeat;
+ animation:glowdrift 14s ease-in-out infinite,glowbreath 6s ease-in-out infinite}
+.s70::after{animation-delay:-3s,-1s}.ml::after{animation-delay:-6s,-2s}.dj::after{animation-delay:-9s,-4s}.credits::after{animation-delay:-2s,-3s}.outro::after{animation-delay:-11s,-5s}footer::before{animation-delay:-7s,-1s}
+.sec:nth-of-type(2n)::after{animation-delay:-5s,-2.5s}.sec:nth-of-type(3n)::after{animation-delay:-10s,-4.5s}
+@keyframes glowdrift{0%,100%{background-position:10% 0,-22vw 0}50%{background-position:90% 0,22vw 0}}
+@keyframes glowbreath{0%,100%{opacity:.6}50%{opacity:1}}
+.sec,.s70,.ml,.dj,.credits,.outro{border-top-color:transparent!important}
 footer{position:relative}
 .hd .k::before,.k.mark::before{content:"";display:inline-block;width:22px;height:3px;background:var(--signal);margin-right:12px;vertical-align:middle;transform:translateY(-1px)}
 .nums{position:relative}.nums::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,255,26,.45),transparent) 0 0/40% 1px no-repeat;animation:numsglow 9s ease-in-out infinite}
@@ -180,7 +183,7 @@ p{margin:0 0 16px;color:var(--mid)}
 </style>
 <section class="sec se" id="sound" aria-label="Sound engineer">
   <div class="w">
-    <div class="hd"><div class="k a rv">Sound engineer</div><h2 class="big rv">I sign the sound.</h2></div>
+    <div class="hd"><div class="k a rv">Sound engineer</div><h2 class="big rv">I sign the <span class="y">sound.</span></h2></div>
     <div class="grid">
       <div>
         <p class="lead rv">Live sound, theatre and musicals, corporate events and broadcast, and the systems that make it all work. From the first cable to the last applause, I take care of how a show sounds and of the people who make it.</p>
@@ -203,6 +206,10 @@ p{margin:0 0 16px;color:var(--mid)}
 
 <style>
 .shows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:clamp(40px,5vw,64px)}
+#shows{overflow:hidden}#shows::before{content:"";position:absolute;left:50%;top:clamp(80px,9vw,140px);width:min(1100px,120vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 45% at 50% 40%,rgba(232,255,26,.13),transparent 70%);pointer-events:none;animation:glowbreath 7s ease-in-out infinite}
+#shows .w{position:relative}
+#shows .sh time{color:var(--signal)}
+.sh{transition:box-shadow .5s,transform .5s}.sh:hover{box-shadow:0 0 0 1px rgba(232,255,26,.55),0 0 46px rgba(232,255,26,.22);transform:translateY(-3px)}
 .sh{position:relative;aspect-ratio:3/4;overflow:hidden;border:0;padding:0;background:var(--g2);color:inherit;text-align:left;font:inherit;cursor:zoom-in}
 .sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.55);transition:filter .7s,transform 1.4s var(--ease)}
 .sh::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b0c00 45%,#0b0b0cee)}
@@ -225,8 +232,8 @@ p{margin:0 0 16px;color:var(--mid)}
 </style>
 <section class="sec alt" id="shows" aria-label="TASIS productions">
   <div class="w">
-    <div class="hd"><div class="k a rv">TASIS · Lugano · 2025 – 2026</div><h2 class="mid rv">Every production, every service.</h2></div>
-    <p class="rv" style="margin-top:26px;max-width:42em">At TASIS, The American School in Switzerland, I am the sound engineer of every theatre production, musical, showcase, dance concert and Christmas service. Tap any show.</p>
+    <div class="hd center"><div class="k a rv">TASIS · Lugano · 2025 – 2026</div><h2 class="big rv">Every production, <span class="y">every service.</span></h2></div>
+    <p class="rv" style="margin:30px auto 0;max-width:40em;text-align:center">At TASIS, The American School in Switzerland, I am the sound engineer of every theatre production, musical, showcase, dance concert and Christmas service. Tap any show.</p>
     <div class="shows" id="showgrid"><button class="sh rv" data-i="0" aria-label="Christmas Service, Dec 2026"><img src="img/s-xmas.webp" alt="" loading="lazy"><span class="tx"><time>Dec 2026</time><h3>Christmas Service</h3><small>Church of Sant'Abbondio, Montagnola</small></span></button><button class="sh rv" data-i="1" aria-label="You Can't Take It with You, Nov 2026"><img src="img/s-yctiwy.webp" alt="" loading="lazy"><span class="tx"><time>Nov 2026</time><h3>You Can't Take It with You</h3><small>High School fall play</small></span></button><button class="sh rv" data-i="2" aria-label="Practicing Presence, Nov 2026"><img src="img/s-sweet26.webp" alt="" loading="lazy"><span class="tx"><time>Nov 2026</time><h3>Practicing Presence</h3><small>Sweet November dance concert</small></span></button><button class="sh rv" data-i="3" aria-label="MCF: What a Life!, Aug 2026"><img src="img/x70-desk-blue.webp" alt="" loading="lazy"><span class="tx"><time>Aug 2026</time><h3>MCF: What a Life!</h3><small>70th anniversary musical</small></span></button><button class="sh rv" data-i="4" aria-label="The Beautiful Game, Summer 2026"><img src="img/s-beautiful.webp" alt="" loading="lazy"><span class="tx"><time>Summer 2026</time><h3>The Beautiful Game</h3><small>Summer Arts Festival</small></span></button><button class="sh rv" data-i="5" aria-label="Imagination Station, Summer 2026"><img src="img/s-imagination.webp" alt="" loading="lazy"><span class="tx"><time>Summer 2026</time><h3>Imagination Station</h3><small>Summer Arts Festival</small></span></button><button class="sh rv" data-i="6" aria-label="Emma's New Post, Summer 2026"><img src="img/s-emma.webp" alt="" loading="lazy"><span class="tx"><time>Summer 2026</time><h3>Emma's New Post</h3><small>Summer Arts Festival · co-lighting design</small></span></button><button class="sh rv" data-i="7" aria-label="Talent Show, Summer 2026"><img src="img/s-talent.webp" alt="" loading="lazy"><span class="tx"><time>Summer 2026</time><h3>Talent Show</h3><small>Summer Arts Festival</small></span></button><button class="sh rv" data-i="8" aria-label="Twelfth Night, May 2026"><img src="img/s-twelfth.webp" alt="" loading="lazy"><span class="tx"><time>May 2026</time><h3>Twelfth Night</h3><small>High School play</small></span></button><button class="sh rv" data-i="9" aria-label="Moon Tree, May 2026"><img src="img/s-moontree.webp" alt="" loading="lazy"><span class="tx"><time>May 2026</time><h3>Moon Tree</h3><small>Performing arts showcase</small></span></button><button class="sh rv" data-i="10" aria-label="Chitty Chitty Bang Bang JR., May 2026"><img src="img/s-chitty.webp" alt="" loading="lazy"><span class="tx"><time>May 2026</time><h3>Chitty Chitty Bang Bang JR.</h3><small>Middle School musical</small></span></button><button class="sh rv" data-i="11" aria-label="Curtains, Mar 2026"><img src="img/s-curtains.webp" alt="" loading="lazy"><span class="tx"><time>Mar 2026</time><h3>Curtains</h3><small>High School spring musical</small></span></button><button class="sh rv" data-i="12" aria-label="Finding Nemo KIDS, Jan 2026"><img src="img/s-nemo.webp" alt="" loading="lazy"><span class="tx"><time>Jan 2026</time><h3>Finding Nemo KIDS</h3><small>Elementary School musical</small></span></button><button class="sh rv" data-i="13" aria-label="Christmas Service, Dec 2025"><img src="img/s-xmas.webp" alt="" loading="lazy"><span class="tx"><time>Dec 2025</time><h3>Christmas Service</h3><small>Church of Sant'Abbondio, Montagnola</small></span></button><button class="sh rv" data-i="14" aria-label="It's You I Like, Nov 2025"><img src="img/s-sweet25.webp" alt="" loading="lazy"><span class="tx"><time>Nov 2025</time><h3>It's You I Like</h3><small>Sweet November dance concert</small></span></button><button class="sh rv" data-i="15" aria-label="Romeo and Juliet, Nov 2025"><img src="img/s-romeo.webp" alt="" loading="lazy"><span class="tx"><time>Nov 2025</time><h3>Romeo and Juliet</h3><small>High School fall play</small></span></button></div>
   </div>
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Show"><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="x" id="lbx">Close</button><button class="pv" id="lbp" aria-label="Previous">‹</button><button class="nx" id="lbn" aria-label="Next">›</button></div>
