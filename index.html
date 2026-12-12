@@ -434,11 +434,11 @@ p{margin:0 0 16px;color:var(--mid)}
 
 <style>
 .bc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:clamp(40px,5vw,64px)}
-.bcc{position:relative;overflow:hidden;min-height:clamp(320px,28vw,400px);display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:clamp(24px,2.6vw,36px);border:1px solid var(--line);border-radius:14px}
+.bcc{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:clamp(24px,2.6vw,36px);border:1px solid var(--line);border-radius:14px}
 .bcc .vb{position:absolute;inset:-14% 0;background:var(--img) center/cover;filter:brightness(.3) saturate(.55);will-change:transform}
 .bcc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b0c00 15%,#0b0b0ceb 70%)}
 .bcc>*:not(.vb){position:relative;z-index:1}
-.bcc h3{font:900 clamp(28px,2.8vw,40px)/1.02 var(--t);letter-spacing:-.02em;margin:clamp(70px,9vw,130px) 0 14px}
+.bcc h3{font:900 clamp(28px,2.8vw,40px)/1.02 var(--t);letter-spacing:-.02em;margin:clamp(26px,2.6vw,36px) 0 12px}
 .bcc p{margin:0;font-size:15.5px;line-height:1.55;max-width:34em}.bcc p+p{margin-top:12px}
 .onair{display:inline-flex;align-items:center;gap:10px;font:500 11px var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--signal);align-self:flex-start;padding:7px 12px;margin:-8px 0;border:1px solid rgba(232,255,26,.45);border-radius:999px;box-shadow:0 0 22px rgba(232,255,26,.12)}
 .onair i{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 12px var(--signal);animation:blink 1.4s infinite}
