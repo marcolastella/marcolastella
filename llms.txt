@@ -37,6 +37,9 @@
 ## La Cue
 - La Cue (https://lacue.app/): free cue player for macOS for theatre, events and schools, conceived and designed by Marco Lastella.
 
+## Lighting installations
+- Winter 2026: designed and installed an outdoor architectural projection on the TASIS campus with a professional Proietta gobo projector (snowflake projection on a building façade).
+
 ## Apps
 - La Cue: free cue player for macOS, designed and built by Marco (lacue.app).
 - La Cam: Marco's next app, coming soon.
@@ -44,6 +47,9 @@
 ## Contact
 - LinkedIn: https://www.linkedin.com/in/marcolastella/
 - Instagram: https://instagram.com/marcolastella
+
+## Lighting installations
+- Winter 2026: designed and installed an outdoor architectural projection on the TASIS campus with a professional Proietta gobo projector (snowflake projection on a building façade).
 
 ## Apps
 - La Cue: free cue player for macOS, designed and built by Marco (lacue.app).
