@@ -883,43 +883,89 @@ vm.hidden=false;document.documentElement.style.overflow='hidden';requestAnimatio
 x.onclick=close;vm.addEventListener('click',e=>{if(e.target===vm)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('on'))close()})})()</script>
 <script>(()=>{const sec=document.getElementById('winter'),cv=document.getElementById('snow'),h2=sec&&sec.querySelector('h2');
 if(!sec||!cv||!h2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const ctx=cv.getContext('2d'),mctx=document.createElement('canvas').getContext('2d');
-let W=0,H=0,dpr=1,run=false,raf=0,ledges=[],flakes=[],t=0,ground=null;const BIN=2;
+/* Snow that falls, piles up on the real shape of the letters, slides off the edges and gathers on the ground. */
+const ctx=cv.getContext('2d'),C=3,mc=document.createElement('canvas'),mx=mc.getContext('2d',{willReadFrequently:true}),sc=document.createElement('canvas'),sx=sc.getContext('2d');
+let W=0,H=0,GW=0,GH=0,dpr=1,run=false,raf=0,t=0,flakes=[],solid=new Uint8Array(0),snow=new Uint8Array(0),gnd=new Float32Array(0),img=null,px=null,sig='',stable=0,ready=false,gcap=30;
 const mob=()=>innerWidth<700;
-function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- const n=Math.ceil(W/BIN)+1;if(!ground||ground.h.length!==n)ground={x0:0,y:H,h:new Float32Array(n),cap:mob()?18:30,bottom:true};else ground.y=H;measure()}
-function measure(){ // one ledge per visible glyph: its real top edge, from canvas text metrics
- const sr=sec.getBoundingClientRect(),cs=getComputedStyle(h2),old=ledges;ledges=[];
- mctx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;try{mctx.fontStretch='expanded'}catch(e){}
- const fs=parseFloat(cs.fontSize),fm=mctx.measureText('H');const asc=fm.fontBoundingBoxAscent||fs*.9;
- const walker=document.createTreeWalker(h2,NodeFilter.SHOW_TEXT);let node,k=0;const r=document.createRange();
- while(node=walker.nextNode()){const tx=node.textContent;for(let i=0;i<tx.length;i++){const ch=tx[i];if(/\s|[.,]/.test(ch))continue;
-  r.setStart(node,i);r.setEnd(node,i+1);const b=r.getClientRects()[0];if(!b||b.width<2)continue;
-  const m=mctx.measureText(ch);const top=b.top-sr.top+asc-(m.actualBoundingBoxAscent||fs*.7);
-  const inset=b.width*.12,x0=b.left-sr.left+inset,w=Math.max(4,b.width-inset*2),n=Math.ceil(w/BIN)+1;
-  const prev=old[k];ledges.push({x0,y:top+1,h:prev&&prev.h.length===n?prev.h:new Float32Array(n),cap:Math.max(4,Math.min(fs*.13,13))});k++}}}
+function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=sec.clientWidth;H=sec.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ GW=Math.ceil(W/C);GH=Math.ceil(H/C);solid=new Uint8Array(GW*GH);snow=new Uint8Array(GW*GH);gnd=new Float32Array(GW);gcap=mob()?18:30;
+ mc.width=sc.width=GW;mc.height=sc.height=GH;img=sx.createImageData(GW,GH);px=new Uint32Array(img.data.buffer);sig='';stable=0;ready=false}
+function signature(){const s=sec.getBoundingClientRect(),r=h2.getBoundingClientRect(),cs=getComputedStyle(h2);
+ return [Math.round(r.left-s.left),Math.round(r.top-s.top),Math.round(r.width),Math.round(r.height),cs.fontSize,cs.transform,cs.opacity,W,H].join('|')}
+function mask(){ // draw the title into a coarse mask, word by word, on the real baseline of each line
+ const s=sec.getBoundingClientRect(),cs=getComputedStyle(h2),fs=parseFloat(cs.fontSize);
+ mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,GW,GH);mx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+ try{mx.fontStretch='expanded'}catch(e){}try{if('letterSpacing' in mx)mx.letterSpacing=cs.letterSpacing}catch(e){}
+ mx.fillStyle='#fff';mx.textBaseline='alphabetic';
+ const words=[],w=document.createTreeWalker(h2,NodeFilter.SHOW_TEXT),r=document.createRange();let n;
+ while(n=w.nextNode()){const re=/\S+/g;let m;while(m=re.exec(n.textContent)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.width>1)words.push({txt:m[0],x:b.left-s.left,w:b.width,cy:(b.top+b.bottom)/2-s.top})}}
+ const fm=mx.measureText('Hgx'),asc=fm.fontBoundingBoxAscent||fs*.9,dsc=fm.fontBoundingBoxDescent||fs*.22;
+ for(const o of words)o.base=o.cy+(asc-dsc)/2; // the centre of a text box is the same whether the browser reports the glyph box or the line box
+ for(const o of words){const cw=mx.measureText(o.txt).width||o.w,k=o.w/cw;mx.setTransform(k/C,0,0,1/C,o.x/C,o.base/C);mx.fillText(o.txt,0,0)}
+ const d=mx.getImageData(0,0,GW,GH).data;solid.fill(0);for(let i=0;i<solid.length;i++)solid[i]=d[i*4+3]>110?1:0;
+ snow.fill(0)}
 function flake(init){const z=Math.random(),big=z>.86;return{x:Math.random()*W,y:init?Math.random()*H:-10-Math.random()*40,z,
- r:big?2.4+Math.random()*2.2:.7+z*1.9,vy:.35+z*1.1+(big?.4:0),ph:Math.random()*6.28,sw:.4+Math.random()*1.1,a:.35+z*.6}}
-function deposit(L,x,amt){const c=Math.round((x-L.x0)/BIN),n=L.h.length;
- for(let d=-4;d<=4;d++){const i=c+d;if(i<0||i>=n)continue;const edge=L.bottom?1:Math.sin(Math.PI*Math.min(1,(i+.5)/n))**.5;
-  const cap=L.cap*edge*(L.bottom?(.75+.25*Math.sin(i*.07+L.h.length)):1);L.h[i]=Math.min(cap,L.h[i]+amt*Math.exp(-d*d/6))}}
-function hit(f){for(const L of ledges){if(f.x<L.x0||f.x>L.x0+L.h.length*BIN)continue;const i=Math.round((f.x-L.x0)/BIN),top=L.y-L.h[i];
-  if(f.y>=top-1&&f.y<=top+f.vy*2+2){if(Math.random()<.85)deposit(L,f.x,f.r*.55);return true}}
- const i=Math.round(f.x/BIN);if(i>=0&&i<ground.h.length&&f.y>=ground.y-ground.h[i]){deposit(ground,f.x,f.r*.35);return true}return false}
-function drawLedge(L){const n=L.h.length;let any=false;for(let i=0;i<n;i++)if(L.h[i]>.3){any=true;break}if(!any)return;
- ctx.beginPath();ctx.moveTo(L.x0,L.y+ (L.bottom?0:1.5));for(let i=0;i<n;i++)ctx.lineTo(L.x0+i*BIN,L.y-L.h[i]);ctx.lineTo(L.x0+(n-1)*BIN,L.y+(L.bottom?0:1.5));ctx.closePath();ctx.fill()}
-function frame(){if(!run)return;t+=1;if(t%45===0){if(sec.clientWidth!==W||sec.clientHeight!==H)size();else measure()}
- ctx.clearRect(0,0,W,H);const wind=Math.sin(t/260)*.45+Math.sin(t/97)*.15;
- const target=mob()?70:150;while(flakes.length<target)flakes.push(flake(flakes.length<target*.6&&t<2));
+ r:big?2.2+Math.random()*2:.7+z*1.8,vy:.35+z*1.05+(big?.35:0),ph:Math.random()*6.28,sw:.4+Math.random()*1.1,a:.35+z*.6}}
+const gtop=x=>H-gnd[x];
+function toGround(x,amt){for(let d=-3;d<=3;d++){const i=x+d;if(i<0||i>=GW)continue;const cap=gcap*(.72+.28*Math.sin(i*.11)*Math.sin(i*.037+1.3));gnd[i]=Math.min(cap,gnd[i]+amt*Math.exp(-d*d/4))}}
+const free=i=>!solid[i]&&!snow[i];
+function step(){const maxD=mob()?2:4,dir=t&1;
+ for(let y=GH-1;y>=0;y--){const row=y*GW;
+  for(let k=0;k<GW;k++){const x=dir?k:GW-1-k,i=row+x;if(!snow[i])continue;
+   if((y+1)*C>=gtop(x)){snow[i]=0;toGround(x,C*.55);continue}
+   const b=i+GW;
+   if(free(b)){snow[i]=0;if(clumps.length<260)clumps.push({x:x*C+C/2,y:y*C+C/2,vy:.6,vx:(Math.random()-.5)*.4,r:1+Math.random()*.9});continue}
+   // steep but sticky: slide only where there is a real drop on that side
+   const s1=Math.random()<.5?-1:1;let moved=false;
+   for(const s of[s1,-s1]){const xx=x+s;if(xx<0||xx>=GW)continue;
+    if(free(i+s)&&free(b+s)&&Math.random()<.45){snow[i]=0;snow[b+s]=1;moved=true;break}}
+   if(moved)continue;
+   // too deep for the cap: the top layer creeps sideways and eventually spills off the edge
+   if(!snow[i-GW]||y===0){let d=0,j=b;while(j<snow.length&&snow[j]&&d<=maxD){d++;j+=GW}
+    if(d>maxD){for(const s of[s1,-s1]){const xx=x+s;if(xx>=0&&xx<GW&&free(i+s)){snow[i]=0;snow[i+s]=1;break}}}}
+  }}}
+let dust=0,clumps=[];function sprinkle(){ // fine powder between the visible flakes, so the caps build up at a believable pace
+ dust+=GW/(mob()?160:230);while(dust>=1){dust--;const x=Math.floor(Math.random()*GW);let i=x;while(i<snow.length&&free(i))i+=GW;
+  if(i>=snow.length||i<GW||(Math.floor(i/GW)+1)*C>=gtop(x))continue;snow[i-GW]=1}}
+function puff(i,x,n){for(let k=0;k<n;k++){const s=k===0?0:(Math.random()<.5?-1:1)*Math.ceil(k/2);const xx=x+s;if(xx<0||xx>=GW)continue;let j=i+s;
+ while(j>=GW&&!free(j))j-=GW;while(j+GW<snow.length&&free(j+GW))j+=GW;if(free(j))snow[j]=1}}
+function land(f){const x=Math.floor(f.x/C),y=Math.floor(f.y/C);if(x<0||x>=GW||y<0)return false;
+ if(f.y>=gtop(x)-1){toGround(x,f.r*.4);return true}
+ if(!ready||y+1>=GH)return false;const i=y*GW+x;
+ if(free(i)&&!free(i+GW)||!free(i)){puff(i,x,1+Math.round(f.r));return true}
+ return false}
+function render(){ // occupancy softened on the grid, then scaled up smoothly: rounded fluffy caps, no pixels
+ let y0=GH,y1=-1;for(let i=0;i<snow.length;i++)if(snow[i]){const y=(i/GW)|0;if(y<y0)y0=y;y1=y}
+ ctx.globalAlpha=1;
+ if(y1>=0){y0=Math.max(1,y0-1);y1=Math.min(GH-2,y1+1);px.fill(0,(y0-1)*GW,(y1+2)*GW);
+  for(let y=y0;y<=y1;y++)for(let x=1;x<GW-1;x++){const i=y*GW+x;
+   const f=(4*snow[i]+2*(snow[i-1]+snow[i+1]+snow[i-GW]+snow[i+GW])+snow[i-GW-1]+snow[i-GW+1]+snow[i+GW-1]+snow[i+GW+1])/16;
+   if(f<.18)continue;let a=(f-.18)/.42;a=a>1?1:a*a*(3-2*a);
+   const top=!snow[i-GW],c=top?255:232,b=top?255:247;px[i]=((a*255)|0)<<24|b<<16|(top?255:240)<<8|c}
+  sx.putImageData(img,0,0,0,y0-1,GW,y1-y0+3);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';
+  const r0=y0-1,rn=y1-y0+3;ctx.drawImage(sc,0,r0,GW,rn,0,r0*C,GW*C,rn*C)}
+ // ground drift: smooth organic line
+ const g=ctx.createLinearGradient(0,H-gcap,0,H);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dfe8fa');ctx.fillStyle=g;
+ ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,gtop(0));for(let x=1;x<GW;x++){const xm=(x-.5)*C,ym=(gtop(x-1)+gtop(x))/2;ctx.quadraticCurveTo((x-1)*C,gtop(x-1),xm,ym)}ctx.lineTo(W,gtop(GW-1));ctx.lineTo(W,H);ctx.closePath();ctx.fill();ctx.shadowBlur=0}
+function frame(){if(!run)return;t++;
+ if(t%30===1){if(sec.clientWidth!==W||sec.clientHeight!==H)size();const s=signature();if(s!==sig){sig=s;stable=0;ready=false}else if(++stable===2){mask();ready=true}}
+ if(ready){sprinkle();step()}
+ ctx.clearRect(0,0,W,H);const wind=Math.sin(t/260)*.45+Math.sin(t/97)*.15,target=mob()?70:150;
+ while(flakes.length<target)flakes.push(flake(t<3));
+ ctx.fillStyle='#fff';
  for(let j=flakes.length-1;j>=0;j--){const f=flakes[j];f.ph+=.012+f.z*.01;f.x+=wind*(.4+f.z)+Math.sin(f.ph)*f.sw*.35;f.y+=f.vy;
   if(f.x<-10)f.x=W+10;if(f.x>W+10)f.x=-10;
-  if(f.z>.25&&hit(f)||f.y>H+10){flakes[j]=flake(false);continue}
-  ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='#fff';ctx.fill()}
- ctx.globalAlpha=1;ctx.shadowColor='rgba(220,235,255,.85)';ctx.shadowBlur=6;
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#e6eefc');ctx.fillStyle=g;
- for(const L of ledges)drawLedge(L);ctx.shadowBlur=14;drawLedge(ground);ctx.shadowBlur=0;
- raf=requestAnimationFrame(frame)}
+  if((f.z>.28&&land(f))||f.y>H+10){flakes[j]=flake(false);continue}
+  ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}
+ // clumps that slid off a letter: they tumble down and can settle again lower on the title or on the ground
+ ctx.globalAlpha=.95;for(let j=clumps.length-1;j>=0;j--){const c=clumps[j];c.vy=Math.min(c.vy+.12,3.2);c.x+=c.vx;c.y+=c.vy;
+  const x=Math.floor(c.x/C),y=Math.floor(c.y/C);if(x<0||x>=GW||c.y>H){clumps.splice(j,1);continue}
+  if(c.y>=gtop(x)-1){toGround(x,C*.5);clumps.splice(j,1);continue}
+  const i=y*GW+x;if(ready&&y>=0&&y+1<GH&&free(i)&&!free(i+GW)&&Math.random()<.5){snow[i]=1;clumps.splice(j,1);continue}
+  ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,6.283);ctx.fill()}
+ render();raf=requestAnimationFrame(frame)}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;raf=requestAnimationFrame(frame)}else if(!v){run=false;cancelAnimationFrame(raf)}},{threshold:.05}).observe(sec);
-addEventListener('resize',()=>{clearTimeout(size.t);size.t=setTimeout(size,150)});if(window.ResizeObserver)new ResizeObserver(()=>{clearTimeout(size.t);size.t=setTimeout(size,100)}).observe(sec);(document.fonts?document.fonts.ready:Promise.resolve()).then(size);size()})()</script>
+const re=()=>{clearTimeout(size.t);size.t=setTimeout(()=>{size()},150)};addEventListener('resize',re);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{sig='';stable=0;ready=false});size()})()</script>
 </body>
 </html>
