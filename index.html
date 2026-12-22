@@ -180,6 +180,7 @@ p{margin:0 0 16px;color:var(--mid)}
 .disc div{background:var(--bk);padding:22px}
 .disc h3{font:800 20px var(--t);margin-bottom:6px}
 .disc p{margin:0;font-size:14.5px}
+@media(min-width:821px) and (max-width:1180px){.disc{grid-template-columns:1fr}.disc div{display:grid;grid-template-columns:6.2em 1fr;align-items:baseline;gap:14px;padding:18px 22px}.disc h3{margin:0}}
 @media(max-width:820px){.se .grid{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding-bottom:20px}.disc{grid-template-columns:1fr}.stack{height:110vw}}
 </style>
 <section class="sec se" id="sound" aria-label="Sound engineer">
@@ -430,7 +431,8 @@ p{margin:0 0 16px;color:var(--mid)}
 .ml .bg{position:absolute;inset:-15% 0;background:url(img/m-console-crew.webp) center/cover;filter:brightness(.22) saturate(.5);will-change:transform}
 .ml .w{position:relative}
 .mlcard{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);padding:clamp(26px,4vw,56px);background:#141416d9;border:1px solid #ffffff1a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.mlcard h2{font:900 clamp(34px,4.2vw,62px)/.95 var(--t);margin-top:18px;overflow-wrap:break-word}
+.mlcard h2{font:900 clamp(34px,4.2vw,62px)/.95 var(--t);margin-top:18px;overflow-wrap:normal;hyphens:none}
+@media(max-width:820px){.mlcard h2{font-size:clamp(26px,9.4vw,44px)}}
 .mlcard ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .mlcard li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mid)}
 .mlcard li span:first-child{font:500 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:3px}
